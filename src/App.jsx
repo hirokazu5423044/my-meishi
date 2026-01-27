@@ -13,6 +13,8 @@ function App() {
     image: null
   });
 
+  const [bgColor, setBgColor] = useState("#ffffff");
+  const [orientation, setOrientation] = useState("horizontal");
   const update = (key, value) => setData({ ...data, [key]: value });
 
   return (
@@ -27,10 +29,19 @@ function App() {
 
       <div className="controls">
         <input type="file" onChange={e => update("image", e.target.files[0])} />
+        <select onChange={e => setBgColor(e.target.value)}>
+          <option value="#ffffff">背景：白</option>
+          <option value="#ffe6b3">背景：オレンジ</option>
+          <option value="#e6f0ff">背景：青</option>
+        </select>
+        <select onChange={e => setOrientation(e.target.value)}>
+          <option value="horizontal">横型</option>
+          <option value="vertical">縦型</option>
+        </select>
       </div>
 
       <div className="preview">
-        <CardCanvas data={data} />
+        <CardCanvas data={data} bgColor={bgColor} orientation={orientation} />
       </div>
     </div>
   );
