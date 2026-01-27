@@ -33,6 +33,9 @@ function App() {
           <option value="#ffffff">背景：白</option>
           <option value="#ffe6b3">背景：オレンジ</option>
           <option value="#e6f0ff">背景：青</option>
+          <option value="#e8f5e9">背景：グリーン</option>
+          <option value="#fce4ec">背景：ピンク</option>
+          <option value="#ede7f6">背景：パープル</option>
         </select>
         <select onChange={e => setOrientation(e.target.value)}>
           <option value="horizontal">横型</option>
